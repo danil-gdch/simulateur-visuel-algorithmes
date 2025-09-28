@@ -4,3 +4,4 @@ Nouvelle ligne 1
 =======
 Nouvelle ligne 2
 >>>>>>> feature-ajout-ligne2
+Ligne conflit A
