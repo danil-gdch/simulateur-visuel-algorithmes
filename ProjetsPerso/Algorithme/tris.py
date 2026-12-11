@@ -3,19 +3,15 @@ def partition_visuelle(T, deb, fin):
     i = deb - 1
     
     for j in range(deb, fin):
-        # Action 1 : On signale une COMPARAISON avec le pivot
         yield T, j, fin, "compare", fin 
         
         if T[j] <= pivot:
             i += 1
             T[i], T[j] = T[j], T[i]
-            # Action 2 : On signale un ÉCHANGE
-            if i != j: # (inutile d'animer si l'élément s'échange avec lui-même)
+            if i != j: 
                 yield T, i, j, "swap", fin 
 
-    # Placement final du pivot
     T[i + 1], T[fin] = T[fin], T[i + 1]
-    # On signale le déplacement final du pivot
     yield T, i + 1, fin, "swap", i + 1 
     
     return i + 1
@@ -28,7 +24,6 @@ def tri_rapide_visuel(T, deb, fin):
         
 
 def tri_selection_visuel(T, deb, fin):
-    # La signature (T, deb, fin) est gardée pour être compatible avec ton bouton
     n = len(T)
     for i in range(n):
         min_idx = i
@@ -55,3 +50,49 @@ def tri_insertion_visuel(T, deb, fin):
                 break
         T[j + 1] = cle
         yield T, j+1, -1, "swap", -1
+
+
+def fusionner_visuel(T, deb, milieu, fin):
+    # Sous-tableaux auxiliaires
+    L = T[deb:milieu + 1]
+    R = T[milieu + 1:fin + 1]
+
+    for index in range(deb, fin + 1):
+        yield T, index, -1, "extraire", -1
+
+    i = 0
+    j = 0
+    k = deb
+
+    while i < len(L) and j < len(R):
+        yield T, deb + i, milieu + 1 + j, "compare", -1
+        
+        if L[i] <= R[j]:
+            T[k] = L[i]
+            yield T, k, -1, "swap", -1
+            i += 1
+        else:
+            T[k] = R[j]
+            yield T, k, -1, "swap", -1
+            j += 1
+        k += 1
+    while i < len(L):
+        T[k] = L[i]
+        yield T, k, -1, "swap", -1
+        i += 1
+        k += 1
+
+    while j < len(R):
+        T[k] = R[j]
+        yield T, k, -1, "swap", -1
+        j += 1
+        k += 1
+
+def tri_fusion_visuel(T, deb, fin):
+    if deb < fin:
+        milieu = (deb + fin) // 2
+        # 1 : Diviser
+        yield from tri_fusion_visuel(T, deb, milieu)
+        yield from tri_fusion_visuel(T, milieu + 1, fin)
+        # 2 : Fusionner
+        yield from fusionner_visuel(T, deb, milieu, fin)
