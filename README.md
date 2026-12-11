@@ -42,7 +42,7 @@ An interactive desktop application built with Python and `customtkinter` to visu
 ## Installation & Usage
 
 ```bash
-git clone [https://github.com/danil-gdch/simulateur-visuel-algorithmes.git](https://github.com/danil-gdch/simulateur-visuel-algorithmes.git)
+git clone https://github.com/danil-gdch/simulateur-visuel-algorithmes.git
 cd simulateur-visuel-algorithmes
 pip install customtkinter
 python main.py
