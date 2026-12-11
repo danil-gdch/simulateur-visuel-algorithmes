@@ -19,6 +19,8 @@ An interactive desktop application built with Python and `customtkinter` to visu
 * **Operations:** Shortest path computation between selectable nodes on a weighted undirected graph.
 * **Visualization:** Dual view combining graph edge relaxation with a live memory trace table (`Distances` and `Predecessors`).
 * **Complexity Highlights:** $O(V^2)$ implementation.
+  <img width="978" height="766" alt="image" src="https://github.com/user-attachments/assets/fa45b8e3-b1de-40a7-b677-648daad00666" />
+
 
 ### 4. Binary Search
 * **Operations:** Iterative search on a sorted array with dynamic `Left`, `Mid`, and `Right` pointers.
@@ -27,6 +29,9 @@ An interactive desktop application built with Python and `customtkinter` to visu
 ### 5. Binary Heaps (Min-Heap / Max-Heap)
 * **Operations:** Linear-time `Build-Heap` ($\Theta(n)$) and `Extract-Root` ($\Theta(\log n)$).
 * **Visualization:** Synchronized dual representation showing both the logical binary tree and its underlying contiguous array ($2i+1$ and $2i+2$ indexing).
+
+  <img width="978" height="766" alt="image" src="https://github.com/user-attachments/assets/c4bd6787-738d-47f5-87a0-e7e5d5832b5c" />
+
 
 ### 6. Hash Tables
 * **Operations:** Selectable hash functions (`Modulo`, `ASCII Sum`, `Polynomial Rolling Hash`) with **Linear Probing** collision resolution.
